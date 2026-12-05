@@ -1,0 +1,37 @@
+REPO RENDICIONES – PUBLICACIÓN Y CONTROL COMERCIAL
+Actualizado: 05-12-2026
+
+ARCHIVOS PARA GITHUB
+1. Reemplaza el archivo "privacidad.html" en la raíz del repositorio.
+2. Añade "terminos.html" en la raíz del repositorio.
+3. En GitHub usa Add file > Upload files > Commit changes (o editar archivo existente).
+4. No reemplaces "index.html", "styles.css", "soporte.html" ni carpetas de la app.
+5. Abre y verifica:
+   https://nikot1cojd.github.io/repo-rendiciones-web/privacidad.html
+   https://nikot1cojd.github.io/repo-rendiciones-web/terminos.html
+6. La página de inicio seguirá intacta. Si deseas un enlace a "Condiciones de uso" en ella, añade <a href="terminos.html">Condiciones de uso</a> en su barra de navegación o pie cuando revisemos su HTML original.
+
+IMPORTANTE: las páginas creadas son borradores de prepublicación. No atribuyen al producto actual servicios que aún no se han programado. Antes de activar anuncios, cuentas y pagos se debe ajustar la política según las funcionalidades realmente incorporadas.
+
+CONTROL DE BOLETAS – PROPUESTA DE IMPLEMENTACIÓN (NO PROGRAMADA)
+- Crear paquete nuevo cl.reporendiciones.app; no tocar APK privada.
+- Usar cuenta de usuario estable (por ejemplo Google Sign-In con Firebase Authentication). Un ID local únicamente no impide reiniciar cupos con la reinstalación.
+- Guardar EN EL TELÉFONO: boletas, fotos, OCR, PDFs, datos de proyectos.
+- Guardar EN SERVIDOR MÍNIMO: ID de usuario, plan, estado de suscripción, cupos gastados, recompensas canjeadas y vencimientos; no imágenes ni montos.
+- Crear función autorizada (Cloud Functions/Cloud Run) con transacciones atómicas para reservar un cupo ANTES de permitir crear boletas nuevas y consumirlo solo una vez de acuerdo con política de reintentos.
+- Reinicio semanal calculado por el servidor: lunes 00:00 UTC (propuesta revisable), mostrar fecha local al usuario. Plan gratis: 5 boletas nuevas/semana.
+- Recompensas de anuncios: Google AdMob Rewarded Ads con Server-Side Verification, firma validada, ID de evento único anti-duplicación. Cada evento reconocido concede +1 boleta o el crédito fotográfico previsto (no doble recompensa).
+- Fotos: base por boleta a fijar en la interfaz; propuesta separada de hasta 10 créditos de fotografía extra/semana. Si no se acuerda la base, NO programar todavía este cupo.
+- Premium: Google Play Billing Library + backend que consulta purchases.subscriptionsv2.get, guarda la vigencia y procesa actualizaciones. Nunca confiar solo en un booleano 'premium=true' de HTML/localStorage.
+- Play Integrity: comprobar en servidor que tokens de acciones sensibles pertenezcan a app auténtica; aplicar respuesta gradual para evitar falsos bloqueos.
+- Interfaz offline: permitir consultar documentos locales y exportar respaldos ya disponibles, pero no registrar nuevos comprobantes hasta obtener un cupo verificado. Diseñar mensajes claros para fallas de red.
+- Asegurar reglas de Firestore / controles de acceso; los usuarios no pueden editar sus propios saldos de cupos ni estado de suscripción.
+- Añadir pantalla: 'Esta semana: 3 de 5 boletas', botón 'Ver anuncio para +1', 'Premium sin límites' y fecha de reinicio.
+- Probar activación, renovación, suspensión, cancelación, reembolso, reinstalación, varias sesiones, sin conexión, anuncio fallido, evento repetido, pérdida de red a mitad de transacción.
+
+PRIVACIDAD Y PUBLICACIÓN
+- Google Play: app privacy policy dentro de app y en Play Console, sección Seguridad de los datos basada en SDK reales.
+- Revisar consentimientos de AdMob según región y normativa local; probar con anuncios de prueba, no de producción.
+- Condiciones de uso protegen derechos, pero no sustituyen Play Integrity, backend, firma, obfuscación R8 ni mecanismos anti-fraude.
+- Importante: las fotos y rendiciones de los clientes no se guardan en nuestro backend.
+- No publicar aún la comercial con esta política si la APK implementada tiene flujos de datos diferentes.
